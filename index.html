@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-MAJED | Boutique Real</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="nav-links">
+                <a href="javascript:void(0)" onclick="showSection('home')">INÍCIO</a>
+                <a href="javascript:void(0)" onclick="showSection('catalog')">PERFUMES</a>
+            </div>
+            <div class="logo" onclick="showSection('home')">AL-MAJED</div>
+            <div class="nav-icons">
+                <div class="cart-trigger" onclick="toggleCart()">
+                    CARRINHO 🛒 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-panel">
+            <button class="close-overlay" onclick="toggleCart()">FECHAR ✥</button>
+            <h3>SUA SELEÇÃO REAL</h3>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+                <div class="total-row">Total: <span id="total-price">R$ 0,00</span></div>
+                <button class="checkout-btn" onclick="checkout()">PEDIR VIA WHATSAPP</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="home-section" class="section-container">
+        <div class="hero-split">
+            <div class="hero-info">
+                <span class="gold-tag">IMPORTAÇÃO DIRETA DE DUBAI</span>
+                <h1>A Nobreza em cada Gota</h1>
+                <p>Fragrâncias artesanais colhidas nos jardins secretos do Oriente Médio. Uma curadoria exclusiva de Oud, Âmbar e Rosas Raras.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="showSection('catalog')">VER COLEÇÃO</button>
+                    <button class="btn-secondary" onclick="window.open('https://wa.me/5515996524225')">ENTRE EM CONTATO</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://luisjordao.com/wp-content/uploads/2025/04/ARABES-GUIA-DE-COMPRAS-1.png" alt="Vários Perfumes Árabes">
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog-section" class="section-container" style="display:none;">
+        <div class="catalog-intro">
+            <h2>Nossa Galeria</h2>
+            <div class="filter-controls">
+                <select id="filter-gender" onchange="applyFilters()">
+                    <option value="all">TODOS OS GÊNEROS</option>
+                    <option value="masculino">MASCULINO</option>
+                    <option value="feminino">FEMININO</option>
+                </select>
+                <select id="filter-scent" onchange="applyFilters()">
+                    <option value="all">FAMÍLIA OLFATIVA</option>
+                    <option value="doce">DOCES</option>
+                    <option value="amadeirado">AMADEIRADOS</option>
+                </select>
+            </div>
+        </div>
+        <div class="product-grid" id="main-grid"></div>
+    </section>
+
+    <div id="product-detail-view" class="overlay">
+        <div class="detail-modal" id="detail-content"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
